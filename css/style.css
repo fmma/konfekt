@@ -52,49 +52,39 @@ h1 {
 
 .chokolader {
     display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: clamp(24px, 4vw, 40px) 8px;
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(18px, 4vw, 40px);
 }
 
-/* Rækkerne 3-2-3-2-3 bruges kun på brede skærme; ellers flyder kortene frit */
+/* Rækkerne 3-2-3-2-3 bruges på alle skærme; på mobil skaleres alt ned */
 .raekke {
-    display: contents;
+    display: flex;
+    justify-content: center;
+    gap: clamp(4px, 1.6vw, 16px);
+    width: 100%;
 }
 
 .chokolade {
     margin: 0;
-    width: calc(50% - 4px);
     display: flex;
     flex-direction: column;
     align-items: center;
     text-align: center;
+    min-width: 0;
 }
 
-@media (min-width: 720px) {
-    .chokolader {
-        flex-direction: column;
-        align-items: center;
-    }
+.raekke-3 .chokolade {
+    width: 32%;
+}
 
-    .raekke {
-        display: flex;
-        justify-content: center;
-        gap: 16px;
-        width: 100%;
-    }
-
-    .raekke-3 .chokolade {
-        width: 31%;
-    }
-
-    .raekke-2 .chokolade {
-        width: 38%;
-    }
+.raekke-2 .chokolade {
+    width: 40%;
 }
 
 .foto {
-    height: 150px;
+    height: clamp(78px, 15vw, 150px);
+    width: 100%;
     display: flex;
     align-items: flex-end;
     justify-content: center;
@@ -102,6 +92,8 @@ h1 {
 
 .foto img {
     max-width: 100%;
+    max-height: 100%;
+    width: auto;
     height: auto;
     filter: drop-shadow(0 5px 5px rgba(60, 40, 25, 0.3));
     transition: transform 0.3s ease;
@@ -115,27 +107,16 @@ h2 {
     margin: 8px 0 2px;
     font-family: 'Great Vibes', cursive;
     font-weight: 400;
-    font-size: clamp(30px, 4vw, 40px);
+    font-size: clamp(20px, 4vw, 40px);
     line-height: 1.1;
     color: #3b2618;
 }
 
 figcaption p {
     margin: 0;
-    font-size: clamp(15px, 1.9vw, 18px);
+    font-size: clamp(12px, 1.9vw, 18px);
     line-height: 1.35;
     text-wrap: balance;
-}
-
-@media (max-width: 420px) {
-    .foto {
-        height: 120px;
-    }
-
-    .foto img {
-        max-height: 120px;
-        width: auto;
-    }
 }
 
 .sky {
